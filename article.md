@@ -34,18 +34,7 @@ PowerShellは `Select-String` (sls) が非常に強力です。
 
 ---
 
-## 3. ディレクトリ移動のテクニック (`cd -`)
-
-Windows PowerShell環境では `cd -` がエラーになることがありますが、以下の方法で代用可能です。
-
-- **スタックを使う (`pushd` / `popd`)**
-  移動時に `pushd path` を使い、戻るときに `popd` を打つ。これが最も確実です。
-- **履歴から選ぶ**
-  `cd -` まで打って `Tab` キーを叩くと、最近いたディレクトリ候補がリストアップされます。
-
----
-
-## 4. コマンド履歴の活用 (`!11` / `!ls`)
+## 3. コマンド履歴の活用 (`!11` / `!ls`)
 
 履歴番号を使った実行や検索も可能です。
 
@@ -58,28 +47,13 @@ Windows PowerShell環境では `cd -` がエラーになることがあります
 
 ---
 
-## 5. ディレクトリ構造の可視化 (`tree`)
-
-Windowsには標準の `tree.com` があるため、そのまま使えます。
-
-- **ファイルも含めて表示**
-  `tree /f`
-- **文字化け対策（ASCIIのみで表示）**
-  `tree /a`
-
----
-
-## 6. 【おまけ】さらに快適にするための設定 (`$PROFILE`)
+## 4. 【おまけ】さらに快適にするための設定 (`$PROFILE`)
 
 `notepad $PROFILE` を開き、以下を追記しておくとBashに近い操作感になります。
 
 ```powershell
-# 上下キーで「入力中の文字から始まる履歴」を検索
-Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
-Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
-
 # 独自の短いエイリアスを作る例
-function lrt { ls | sort LastWriteTime }
+function lt { ls | sort LastWriteTime }
 ```
 
 ---
